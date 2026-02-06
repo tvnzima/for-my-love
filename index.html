@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For My Valentine 💖</title>
+
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #ffe6f0, #fff0f5);
+            font-family: "Comic Sans MS", "Segoe Script", cursive;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Wrapper to hold the original container and the new box side-by-side */
+        .main-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            padding: 30px;
+            gap: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 25px; 
+        }
+
+        .bottom-row {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        /* The white box with caption and tall picture */
+        .joint-height-box {
+            background: white;
+            width: 220px; 
+            height: 625px; 
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(255,105,180,0.25);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 10px;
+            box-sizing: border-box;
+        }
+
+        .joint-height-box h2 {
+            font-size: 16px;
+            color: #ff4d88;
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+
+        .tall-pic {
+            width: 100%;
+            height: 550px; /* Tall height to fill the box */
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #ffe6f0;
+        }
+
+        .letter-wrapper {
+            position: relative;
+            width: 320px; 
+            height: 180px;
+            /* Ensure the wrapper doesn't clip the sliding letter */
+            z-index: 10; 
+        }
+
+        .letter-box {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: white;
+            padding: 20px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(255,105,180,0.25);
+            width: 280px;
+            z-index: 5; /* Stays above the letter when hidden */
+        }
+
+        .letter-box h1 { color: #ff4d88; font-size: 20px; }
+        .letter-box p { color: #d63384; font-size: 14px; }
+        .letter-box button {
+            background: #ff69b4;
+            border: none;
+            padding: 6px 8px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .letter {
+            background: #fffafa;
+            width: 220px;
+            height: 120px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 16px;
+            color: #d63384;
+            border: 2px dashed #ffb6c1;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1; /* Starts behind the letter-box */
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s; 
+            opacity: 0;
+        }
+
+        .letter.show {
+            transform: translateX(300px);
+            opacity: 1;
+            z-index: 15; /* Becomes higher than anniversary box and letter box */
+        }
+
+        .calculator-box, .cat-box, .office-box {
+            background: white;
+            width: 280px; 
+            height: 380px; 
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(255,105,180,0.25);
+            text-align: center;
+            padding: 20px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Anniversary Box Style */
+        .anniversary-box {
+            background: white;
+            width: 650px; 
+            height: 180px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(255,105,180,0.25);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 2; /* Lower than the showing letter */
+        }
+
+        .anniversary-text {
+            flex: 1;
+            color: #ff4d88;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: left;
+            padding-right: 20px;
+        }
+
+        .anniversary-image {
+            width: 180px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #ffe6f0;
+        }
+
+        .calculator-box h2, .cat-box h2, .office-box h2 {
+            font-size: 16px;
+            color: #ff4d88;
+            margin-bottom: 10px;
+        }
+
+        .calc-image, .phoebe-image, .office-video {
+            width: 85%;
+            height: auto;
+            max-height: 180px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 3px solid #ffe6f0;
+        }
+
+        .phoebe-image {
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .phoebe-image:hover {
+            transform: rotate(-2deg) scale(1.05);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        button {
+            background: #ff69b4;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .office-video {
+            display: none; 
+        }
+
+        #extraText {
+            display: none;
+            color: #d63384;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .compatibility {
+            font-size: 24px;
+            color: #d63384;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(0); opacity: 0.7; }
+            to { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.5) rotate(10deg); }
+            100% { transform: scale(1); }
+        }
+        .found-anim {
+            animation: celebrate 0.5s ease-in-out 3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+    <div class="container">
+        <div style="display: flex; flex-direction: row; gap: 20px; align-items: flex-start;">
+            <div class="letter-wrapper">
+                <div class="letter-box">
+                    <h1>I LOVE YOU WITH MY ENTIRE HEART BABY! 💝</h1>
+                    <p>I miss you so much 🥹</p>
+                    <button id="letterBtn" onclick="toggleLetter()">Open my letter 💌</button>
+                </div>
+                <div class="letter" id="letter">
+                    ami tomake onek onek bhalobashi amar jaan!
+                </div>
+            </div>
+
+            <div class="anniversary-box">
+                <div class="anniversary-text">
+                    happy 6 months and happy valentines day baby!
+                </div>
+                <img src="wee.jpeg" alt="Celebration" class="anniversary-image">
+            </div>
+        </div>
+
+        <div class="bottom-row">
+            <div class="calculator-box" id="calcBox">
+                <h2>LOVE CALCULATOR 💕</h2>
+                <img src="us.jpeg" alt="Our Photo" class="calc-image">
+                <button onclick="calculateLove()">Calculate Our Compatibility 💖</button>
+                <div class="compatibility" id="compatibility">--%</div>
+            </div>
+
+            <div class="cat-box">
+                <h2>Click the picture to pet Phoebe! 🐱</h2>
+                <img id="phoebeImg" src="phoebe-cute.jpg" alt="Phoebe Cute" class="phoebe-image" onclick="petPhoebe()">
+                <p id="phoebeCaption" style="color: #d63384; font-size: 14px; font-weight: bold; margin-top: 5px;">I LOVE YOU ABBAJAN MEOWMEOW!</p>
+            </div>
+
+            <div class="office-box">
+                <h2>How is your office going, my love? 💼</h2>
+                <div class="btn-group">
+                    <button onclick="playOfficeVideo(false)">Stressful 😫</button>
+                    <button onclick="playOfficeVideo(true)">Ajke pera kom 😎</button>
+                </div>
+                <video id="officeVid" class="office-video" controls>
+                    <source src="officekilll.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p id="extraText">pera kom thakleo ki 💣</p>
+                <p id="videoHint" style="color: #d63384; font-size: 12px; margin-top: 10px;">Click a button for a surprise!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="joint-height-box" id="waldoContainer">
+        <h2 id="waldoCaption">FIND ME HEHE</h2>
+        <div style="position: relative; width: 100%; height: 550px;">
+            <img src="waldo.jpeg" alt="Tall Picture" class="tall-pic">
+            <img id="meeImg" src="mee.png" 
+                 onclick="findMe()"
+                 style="position: absolute; width: 18px; height: auto; top: 83%; left: 45%; border: 1px solid white; cursor: pointer; transition: 0.3s;" 
+                 alt="Tiny Surprise">
+        </div>
+    </div>
+</div>
+
+<script>
+    function findMe() {
+        const caption = document.getElementById("waldoCaption");
+        const meeImg = document.getElementById("meeImg");
+        
+        caption.innerText = "YOU FOUND ME YAYYY! 🎉";
+        caption.style.color = "#ff1493";
+        
+        meeImg.classList.add("found-anim");
+        
+        for(let i=0; i<15; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+    }
+
+    function toggleLetter() {
+        const letterEl = document.getElementById("letter");
+        const letterBtn = document.getElementById("letterBtn");
+        
+        if (letterEl.classList.contains("show")) {
+            // Hiding
+            letterEl.classList.remove("show");
+            letterBtn.innerText = "Open my letter 💌";
+            // Wait for slide back animation before dropping z-index
+            setTimeout(() => {
+                if (!letterEl.classList.contains("show")) {
+                    letterEl.style.zIndex = "1";
+                }
+            }, 800);
+        } else {
+            // Showing
+            letterEl.style.zIndex = "15";
+            letterEl.classList.add("show");
+            letterBtn.innerText = "Hide the letter, abbu dekhe felbe 😭";
+        }
+    }
+
+    function petPhoebe() {
+        const phoebeImg = document.getElementById("phoebeImg");
+        const phoebeCaption = document.getElementById("phoebeCaption");
+        if (phoebeImg.src.includes("cute")) {
+            phoebeImg.src = "phoebe-pet.jpg"; 
+            phoebeCaption.innerText = "WHEN WILL YOU MARRY MY MOTHER?";
+        } else {
+            phoebeImg.src = "phoebe-cute.jpg"; 
+            phoebeCaption.innerText = "I LOVE YOU ABBAJAN MEWMEW";
+        }
+    }
+
+    function playOfficeVideo(showPeraText) {
+        const video = document.getElementById("officeVid");
+        const hint = document.getElementById("videoHint");
+        const extraText = document.getElementById("extraText");
+        
+        video.style.display = "block";
+        hint.style.display = "none";
+        extraText.style.display = showPeraText ? "block" : "none";
+        
+        video.play();
+    }
+
+    function calculateLove() {
+        const compEl = document.getElementById("compatibility");
+        compEl.classList.remove("found-anim");
+        let value = 0;
+        const interval = setInterval(() => {
+            value += Math.floor(Math.random() * 5) + 1;
+            if (value >= 100) {
+                value = 100;
+                clearInterval(interval);
+                compEl.classList.add("found-anim");
+                for(let i=0; i<20; i++) {
+                    setTimeout(createHeart, i * 150);
+                }
+            }
+            compEl.innerText = value + "%";
+        }, 50);
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
